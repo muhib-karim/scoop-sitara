@@ -1,0 +1,29 @@
+{
+  "version": "8.1.1",
+  "description": "Open-source 8-surface music studio with bundled mpv audio, Rust DSP, AutoEQ, SponsorBlock and 6-script karaoke",
+  "homepage": "https://muhib-karim.github.io/sitara/",
+  "license": "GPL-3.0-or-later",
+  "notes": "Run from an elevated PowerShell; the MSI installs Sitara per-machine.",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/muhib-karim/sitara/releases/download/v8.1.1/Sitara-8.1.1.msi",
+      "hash": "882525d20c7046ce4c6b9ac9712e5f61446cb49f6ae889e464ce6039395f3fc7"
+    }
+  },
+  "post_install": [
+    "Start-Process msiexec.exe -ArgumentList '/i', \"$dir\\Sitara-8.1.1.msi\", '/qn', '/norestart' -Wait"
+  ],
+  "pre_uninstall": [
+    "Start-Process msiexec.exe -ArgumentList '/x', \"$dir\\Sitara-8.1.1.msi\", '/qn', '/norestart' -Wait"
+  ],
+  "checkver": {
+    "github": "https://github.com/muhib-karim/sitara"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/muhib-karim/sitara/releases/download/v$version/Sitara-$version.msi"
+      }
+    }
+  }
+}
